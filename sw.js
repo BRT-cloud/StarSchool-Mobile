@@ -1,4 +1,4 @@
-const id='starschool15:'+self.registration.scope
+const id='starschool15-v1:'+self.registration.scope
 const CORE=['./index.html','./app.webmanifest','./192.png','./512.png']
 self.oninstall=e=>e.waitUntil(caches.open(id).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==id&&k.startsWith('starschool')&&k.endsWith(':'+self.registration.scope)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
